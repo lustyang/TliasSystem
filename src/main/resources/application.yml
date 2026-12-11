@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: springboot-mybatis-quickstart
+  #数据库的连接信息
+  datasource:
+    url: jdbc:mysql://localhost:3306/tlias
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: root
+
+#Mybatis的相关配置
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    #开启驼峰命名映射开关
+    map-underscore-to-camel-case: true
+server:
+  port: 8080
+
+#配置事务管理日志级别
+logging:
+  level:
+    org.springframework.transaction.interceptor.TransactionInterceptor: DEBUG
+
+#阿里云OSS的配置
+aliyun:
+  oss:
+    endpoint: https://oss-cn-beijing.aliyuncs.com
+    bucketName: lust-java-ai
+    region: cn-beijing

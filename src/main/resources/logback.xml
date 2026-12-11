@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- ① 控制台输出 appender：STDOUT -->
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <!-- 日志格式模板 -->
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50}-%msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ② 文件输出appender：FILE，滚动日志 -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!-- 日志文件名称模板：tlias-日期-序号.log -->
+            <FileNamePattern>D:/tlias-%d{yyyy-MM-dd}-%i.log</FileNamePattern>
+            <!-- 最多保留30个历史日志文件 -->
+            <MaxHistory>30</MaxHistory>
+            <!-- 单个文件最大10MB，超出就新建文件 -->
+            <maxFileSize>10MB</maxFileSize>
+        </rollingPolicy>
+
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50}-%msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- 连接池 -->
+    <logger name="com.zaxxer.hikari" level="warn"/>
+
+    <!-- ③ root全局日志配置 -->
+    <root level="info">
+        <appender-ref ref="STDOUT" /> <!-- 输出到控制台 -->
+        <appender-ref ref="FILE" />    <!-- 输出到文件 -->
+    </root>
+</configuration>

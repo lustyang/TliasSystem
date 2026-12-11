@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecjtu.mapper.EmpMapper">
+    <select id="selectPage" resultType="com.ecjtu.pojo.VO.EmpVO">
+        select e.name,e.gender,e.job,e.salary,e.image,e.entry_date,e.update_time,d.name as deptName
+        from emp e left join dept d on e.dept_id = d.id
+        <where>
+            <if test="name != null">
+                e.name like concat('%', #{name}, '%')
+            </if>
+            <if test="gender != null">
+                and e.gender = #{gender}
+            </if>
+            <if test="beginTime != null and endTime != null">
+                and e.entry_date between #{beginTime} and #{endTime}
+            </if>
+        </where>
+        order by update_time desc
+    </select>
+
+    <select id="countPosition" resultType="java.util.Map">
+#         1 班主任, 2 讲师 , 3 学工主管, 4 教研主管, 5 咨询师
+        select (case job when 1 then '班主任'
+                        when 2 then '讲师'
+                        when 3 then '学工主管'
+                        when 4 then '教研主管'
+                        when 5 then '咨询师'
+                        else '其他' end) position,
+               count(*) num
+        from emp
+        group by job
+        order by num desc
+    </select>
+
+    <delete id="deleteBatch">
+        delete from emp where id in
+        <foreach item="id" collection="ids" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <update id="update">
+        update emp
+        <set>
+            <if test="username != null">username = #{username},</if>
+            <if test="password != null">password = #{password},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="gender != null">gender = #{gender},</if>
+            <if test="job != null">job = #{job},</if>
+            <if test="salary != null">salary = #{salary},</if>
+            <if test="image != null">image = #{image},</if>
+            <if test="entryDate != null">entry_date = #{entryDate},</if>
+            <if test="deptId != null">dept_id = #{deptId},</if>
+            <if test="updateTime != null">update_time = #{updateTime}</if>
+        </set>
+        where id = #{id}
+    </update>
+</mapper>
